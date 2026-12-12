@@ -1,0 +1,34 @@
+Shape: (303, 14)
+Missing values per column:
+ age         0
+sex         0
+cp          0
+trestbps    0
+chol        0
+fbs         0
+restecg     0
+thalach     0
+exang       0
+oldpeak     0
+slope       0
+ca          4
+thal        2
+target      0
+dtype: int64
+Class balance:
+ target
+0    164
+1    139
+Name: count, dtype: int64
+Logistic Regression  CV accuracy = 0.826 +/- 0.017   CV recall = 0.765
+Decision Tree        CV accuracy = 0.723 +/- 0.050   CV recall = 0.665
+Random Forest        CV accuracy = 0.814 +/- 0.014   CV recall = 0.756
+SVM (RBF)            CV accuracy = 0.822 +/- 0.025   CV recall = 0.756
+Best RF params: {'model__max_depth': 8, 'model__min_samples_leaf': 1, 'model__n_estimators': 100} CV recall = 0.774
+Tuned RF on test set: acc=0.885 prec=0.839 rec=0.929 f1=0.881 cm=[[28, 5], [2, 26]]
+
+Chosen model: Random Forest
+Logistic Regression  acc=0.869 prec=0.812 rec=0.929 f1=0.867 cm=[[27, 6], [2, 26]]
+Decision Tree        acc=0.787 prec=0.742 rec=0.821 f1=0.780 cm=[[25, 8], [5, 23]]
+Random Forest        acc=0.902 prec=0.844 rec=0.964 f1=0.900 cm=[[28, 5], [1, 27]]
+SVM (RBF)            acc=0.852 prec=0.806 rec=0.893 f1=0.847 cm=[[27, 6], [3, 25]]
