@@ -1,0 +1,10 @@
+[client]
+# "auto" shows the Deploy button when running locally (toolbarMode = "minimal" would hide it)
+toolbarMode = "auto"
+
+[theme]
+base = "light"
+primaryColor = "#0E7C86"
+backgroundColor = "#F5F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14213D"
