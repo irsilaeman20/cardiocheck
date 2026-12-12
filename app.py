@@ -99,9 +99,29 @@ st.markdown(f"""
 
 
 # ------------------------------------------------------------------ load artifacts
+def rebuild_model():
+    """Retrain the chosen Random Forest exactly as train_models.py does (fast, a second or two)."""
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.impute import SimpleImputer
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import StandardScaler
+    df = load_reference()
+    X, y = df.drop(columns="target"), df["target"]
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+    pipe = Pipeline([("imputer", SimpleImputer(strategy="median")), ("scaler", StandardScaler()),
+                     ("model", RandomForestClassifier(n_estimators=200, random_state=42))]).fit(X_train, y_train)
+    return {"pipeline": pipe, "name": "Random Forest", "X_test": X_test, "y_test": y_test}
+
+
 @st.cache_resource
 def load_artifacts():
-    bundle = joblib.load("best_model.joblib")
+    try:
+        bundle = joblib.load("best_model.joblib")
+    except Exception:
+        # The saved model was written by another scikit-learn version (e.g. on Streamlit Cloud).
+        # Rebuild it with the installed version: same data, same split, same settings.
+        bundle = rebuild_model()
     with open("results.json") as f:
         results = json.load(f)
     return bundle, results
